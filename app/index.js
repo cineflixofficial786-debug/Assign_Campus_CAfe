@@ -1,12 +1,29 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import MenuCard from '../components/MenuCard';
 
 // The five menu items. Price is a number so it can be added later.
+// Three items have details and two do not, so the card fallback shows.
 // To test the empty state, change this to: const MENU_ITEMS = [];
 const MENU_ITEMS = [
-  { id: '1', name: 'Karak Chai', price: 220 },
+  {
+    id: '1',
+    name: 'Karak Chai',
+    price: 220,
+    details: 'Strong doodh patti for late-night study',
+  },
   { id: '2', name: 'Anda Paratha Wrap', price: 280 },
-  { id: '3', name: 'Iced Spanish Latte', price: 450 },
-  { id: '4', name: 'Loaded Tikka Fries', price: 390 },
+  {
+    id: '3',
+    name: 'Iced Spanish Latte',
+    price: 450,
+    details: 'Cold coffee with sweetened milk',
+  },
+  {
+    id: '4',
+    name: 'Loaded Tikka Fries',
+    price: 390,
+    details: 'Fries with chicken tikka and sauce',
+  },
   { id: '5', name: 'Nutella Malai Bun', price: 320 },
 ];
 
@@ -19,15 +36,13 @@ export default function HomeScreen() {
         {/* The count comes from the array, so it is never typed by hand. */}
         <Text style={styles.count}>{MENU_ITEMS.length} items on the menu</Text>
 
+        {/* Every row of the list is one MenuCard. */}
         <FlatList
           style={styles.list}
           data={MENU_ITEMS}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            <View style={styles.row}>
-              <Text style={styles.itemName}>{item.name}</Text>
-              <Text style={styles.itemPrice}>Rs. {item.price}</Text>
-            </View>
+            <MenuCard name={item.name} price={item.price} details={item.details} />
           )}
           ListEmptyComponent={<Text style={styles.empty}>No items found</Text>}
         />
@@ -69,29 +84,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 40,
     color: '#776b63',
-  },
-  // One plain menu row: name on the left, price on the right.
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#e6dcd0',
-    borderRadius: 10,
-    padding: 14,
-    marginBottom: 10,
-  },
-  itemName: {
-    flex: 1,
-    marginRight: 8,
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#33221c',
-  },
-  itemPrice: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#7a3e1d',
   },
 });
