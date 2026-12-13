@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 // One menu item shown as a card.
-// The screen passes name, price and details as props.
-export default function MenuCard({ name, price, details }) {
+// The screen passes name, price, details and onPress as props.
+// Tapping the card calls onPress, which lives on the screen.
+export default function MenuCard({ name, price, details, onPress }) {
   return (
-    <View style={styles.card}>
+    <Pressable style={styles.card} onPress={onPress}>
       {/* Name on the left, price on the right, on one row. */}
       <View style={styles.row}>
         <Text style={styles.name}>{name}</Text>
@@ -12,7 +13,7 @@ export default function MenuCard({ name, price, details }) {
       </View>
       {/* If details was not passed, show the fallback text instead. */}
       <Text style={styles.details}>{details ? details : 'No details yet'}</Text>
-    </View>
+    </Pressable>
   );
 }
 
